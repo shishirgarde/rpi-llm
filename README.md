@@ -9,6 +9,8 @@ It runs as a 42 KB static Linux binary with an OpenAI-compatible HTTP API, or as
 53 KB bare-metal `kernel8.img` that takes a Raspberry Pi 3B from power-on to a
 chat on the HDMI screen, typed on a USB keyboard, with **no operating system at all**.
 
+<i>Inspired by <a href="https://github.com/alesha-pro/llm.asm">llm.asm</a> by Alexey Fateev.</i>
+
 [![Architecture](https://img.shields.io/badge/arch-AArch64%20(ARMv8.0)%20assembly-38bdf8?style=flat-square)](src/)
 [![Boot](https://img.shields.io/badge/boot-bare%20metal%20%7C%20no%20OS-4ade80?style=flat-square)](bm/)
 [![Dependencies](https://img.shields.io/badge/runtime%20deps-0%20libc%20%C2%B7%200%20C-22d3ee?style=flat-square)](Makefile)
@@ -25,6 +27,9 @@ chat on the HDMI screen, typed on a USB keyboard, with **no operating system at 
 
 > [!IMPORTANT]
 > **Built for the Raspberry Pi 3 Model B.** The bare-metal kernel talks to the Pi 3B's own hardware (BCM2837: its USB controller, mailbox, interrupt and timer layout) and has only been tested on a Pi 3B. It may not work on any other model, including close relatives like the 3B+. The Linux binary is more portable and has also run on a Pi 5, but the Pi 3B is the only supported board. See [Which Raspberry Pi?](#which-raspberry-pi)
+
+> [!NOTE]
+> **This project is mostly vibe-coded.** Almost all of the assembly, tests and docs were written by an AI coding assistant (Claude Code) working from my direction, prompts and testing on real hardware; I did not write most of it by hand. It is checked by the test suites (a numpy reference model, Hugging Face's tokenizer, qemu boots) and runs on a real Pi 3B, but it has not had a line-by-line human review. Treat it as an experiment, not as reference-quality assembly.
 
 ---
 
@@ -183,7 +188,7 @@ Expect a rainbow square, 20-40 seconds of black while the firmware loads the 345
 <p align="center">
 <img src="assets/pi3b-real-hardware.jpg" alt="Photo of the monitor connected to a real Raspberry Pi 3B running the bare-metal chat, cleaned up" width="720" />
 <br />
-<sub><i>The real Pi 3B: a photo of the monitor, cleaned up to remove the camera's moiré. The cleanup changed a few characters (for example <code>rpi-11m</code>, <code>automaation</code>); the screen itself showed them correctly. 2.95 tok/s, 62.3 °C, ARM clock 600 MHz, 3 USB devices.</i></sub>
+<sub><i>The real Pi 3B: a photo of the monitor, cleaned up to remove the camera's blurry picture. The cleanup changed a few characters (for example <code>rpi-11m</code>, <code>automaation</code>); the screen itself showed them correctly. 2.95 tok/s, 62.3 °C, ARM clock 600 MHz, 3 USB devices.</i></sub>
 </p>
 
 | Key / command | Does |
@@ -358,6 +363,8 @@ read its key file, 2 usage error or bad id list.
 Issues and pull requests are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md). Results from other boards are especially useful: run `scripts/bench-pi.sh` and add the summary to `results/`.
 
 ## Credits
+
+- **How it was made:** mostly vibe-coded with Claude Code (see the note at the top); [PLAN.md](PLAN.md) is the record of each milestone as it was built and tested.
 
 - **[llm.asm](https://github.com/alesha-pro/llm.asm)** by Alexey Fateev (MIT): the idea, the `.asmbin` model format, the weight exporter and test-model generator this project uses, and the 8x8 font table. rpi-llm is its Raspberry Pi counterpart, written from scratch for AArch64.
 - **[Qwen3](https://huggingface.co/Qwen/Qwen3-0.6B)** by the Qwen team (Apache 2.0).
