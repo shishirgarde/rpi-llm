@@ -181,9 +181,9 @@ Expect a rainbow square, 20-40 seconds of black while the firmware loads the 345
 ## Bare metal: using the chat
 
 <p align="center">
-<img src="assets/pi3b-real-hardware.png" alt="Photo of the monitor connected to a real Raspberry Pi 3B running the bare-metal chat, cleaned up" width="720" />
+<img src="assets/pi3b-real-hardware.jpg" alt="Photo of the monitor connected to a real Raspberry Pi 3B running the bare-metal chat, cleaned up" width="720" />
 <br />
-<sub><i>The real Pi 3B: a photo of the monitor, cleaned up to remove the camera's moiré (the header and footer bars did not survive it). 2.95 tok/s, 62.3 °C, ARM clock 600 MHz, 3 USB devices.</i></sub>
+<sub><i>The real Pi 3B: a photo of the monitor, cleaned up to remove the camera's moiré. The cleanup changed a few characters (for example <code>rpi-11m</code>, <code>automaation</code>); the screen itself showed them correctly. 2.95 tok/s, 62.3 °C, ARM clock 600 MHz, 3 USB devices.</i></sub>
 </p>
 
 | Key / command | Does |
