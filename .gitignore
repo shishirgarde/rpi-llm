@@ -1,0 +1,13 @@
+build/
+third_party/
+models/
+llama.cpp/
+__pycache__/
+.venv/
+*.asmbin
+*.gguf
+*.safetensors
+
+# Broadcom firmware: bring your own (see firmware/README.md)
+firmware/*
+!firmware/README.md

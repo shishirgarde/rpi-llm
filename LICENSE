@@ -1,0 +1,37 @@
+MIT License
+
+Copyright (c) 2026 Shishir Garde
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---------------------------------------------------------------------------
+
+Third-party material
+
+- llm.asm (https://github.com/alesha-pro/llm.asm), MIT License,
+  Copyright (c) 2026 Alexey Fateev (alesha-pro). rpi-llm reads llm.asm's
+  .asmbin model format, uses its export_weights.py and make_synth_hf.py
+  (fetched at a pinned commit by `make upstream`, not included here), and
+  its 8x8 font table was the source of bm/font8x8.s.
+- font8x8 by Daniel Hepper (https://github.com/dhepper/font8x8), public
+  domain, derived from public-domain IBM VGA fonts (bm/font8x8.s).
+- Qwen3 model weights are not included. Qwen3-0.6B is released by the Qwen
+  team under the Apache License 2.0.
+- Raspberry Pi GPU firmware (bootcode.bin, start.elf, fixup.dat) is not
+  included; see firmware/README.md for where to get it.

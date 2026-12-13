@@ -1,0 +1,24 @@
+# config.txt for rpi-llm bare metal on a Raspberry Pi 3 (make sdcard copies
+# this to build/sdcard/). The GPU firmware reads it before our kernel runs.
+
+# start our 64-bit kernel (loaded at 0x80000, entered at EL2 on all cores,
+# cores 1-3 parked on the spin table)
+arm_64bit=1
+kernel=kernel8.img
+
+# the model file, loaded by the firmware at 128 MiB; the kernel finds it
+# there (its length from the device tree, or the file's own header)
+initramfs model.asmbin 0x08000000
+
+# GPU memory: 64 MiB is plenty for a 1080p framebuffer and leaves 960 MiB
+# for the model and the conversation (KV cache)
+gpu_mem=64
+
+# the screen: use HDMI even if the monitor answers late, and the whole
+# picture (no black border, so the kernel gets the monitor's real size)
+hdmi_force_hotplug=1
+disable_overscan=1
+
+# serial console on GPIO 14 (TX) / 15 (RX), 115200 baud, 3.3 V only
+# (optional: the screen and a USB keyboard are enough)
+enable_uart=1

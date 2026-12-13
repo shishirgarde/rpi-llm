@@ -1,0 +1,8 @@
+# rpi-llm bare metal (from the rpi-llm project). config.txt includes this
+# file. To boot Linux again: delete everything in this file and save it
+# (keep the file itself). On Linux: sudo ~/rpillm-boot/pi-dualboot.sh chat
+# puts these lines back.
+kernel=rpillm8.img
+initramfs rpillm-model.asmbin 0x08000000
+gpu_mem=64
+hdmi_force_hotplug=1
